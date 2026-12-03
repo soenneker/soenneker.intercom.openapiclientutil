@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Intercom.HttpClients" Version="11.0.205" />
+        <PackageReference Include="Soenneker.Intercom.HttpClients" Version="11.0.206" />
         <PackageReference Include="Soenneker.Intercom.OpenApiClient" Version="11.0.180" />
     </ItemGroup>
 </Project>
