@@ -18,9 +18,10 @@ public sealed class IntercomOpenApiClientUtil : IIntercomOpenApiClientUtil
 
     public IntercomOpenApiClientUtil(IIntercomOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<IntercomOpenApiClient>(async token =>
+        _client = new AsyncSingleton<IntercomOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IIntercomOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
