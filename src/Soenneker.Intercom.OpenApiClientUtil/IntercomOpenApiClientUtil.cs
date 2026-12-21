@@ -14,6 +14,7 @@ namespace Soenneker.Intercom.OpenApiClientUtil;
 /// <inheritdoc cref="IIntercomOpenApiClientUtil" />
 public sealed class IntercomOpenApiClientUtil : IIntercomOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<IntercomOpenApiClient> _client;
 
     public IntercomOpenApiClientUtil(IIntercomOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class IntercomOpenApiClientUtil : IIntercomOpenApiClientUtil
             var clientProvider = (IIntercomOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new IntercomOpenApiClient(requestAdapter);
         });
